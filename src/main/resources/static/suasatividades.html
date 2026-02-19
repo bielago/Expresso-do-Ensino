@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suas Atividades</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/script.js"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+</head>
+<body style="background: url('./assets/biblioteca09.png') no-repeat center center fixed; background-size: cover; overflow: hidden;">
+
+<div style="position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); z-index: 1;"></div>
+
+<div class="container-turmas" style="position: relative; z-index: 2;">
+    <div class="header-turmas">
+        <h1>
+            <span class="material-symbols-outlined" style="font-size: 40px; color: var(--cor-dourada);">assignment_late</span>
+            SUAS ATIVIDADES
+        </h1>
+    </div>
+
+    <div class="atividades-filter-bar">
+        <button class="tab-aluno active" onclick="filtrarAtividades('pendentes', this)">
+            <span class="material-symbols-outlined">pending_actions</span> PENDENTES
+        </button>
+        <button class="tab-aluno" onclick="filtrarAtividades('concluidas', this)">
+            <span class="material-symbols-outlined">task_alt</span> CONCLUÍDAS
+        </button>
+        <button class="tab-aluno" onclick="filtrarAtividades('expiradas', this)">
+            <span class="material-symbols-outlined">history</span> EXPIRADAS
+        </button>
+    </div>
+
+    <div class="menu-grid" id="gridAtividadesAluno">
+    </div>
+</div>
+
+<aside class="hsr-sidebar">
+    <div class="sidebar-icons">
+        <button class="side-item btn-topo" onclick="window.location.href='aluno.html'" title="Voltar ao Painel">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </button>
+        <button class="side-item logout" onclick="logout()" title="Sair do Expresso">
+            <span class="material-symbols-outlined">logout</span>
+        </button>
+    </div>
+</aside>
+
+<div id="expResModalFullscreen" class="exp-res-overlay" style="display: none;">
+    <div class="exp-res-container">
+
+        <header class="exp-res-header">
+            <div class="exp-res-info">
+                <h1 id="expResTitulo">NOME DA ATIVIDADE</h1>
+                <div class="exp-res-subinfo">
+                    <span id="expResPrazo">📅 Prazo: --/--</span>
+                    <span class="exp-res-divisor">|</span>
+                    <span id="expResDificuldade" style="color: var(--cor-dourada);">Dificuldade: --</span>
+                </div>
+            </div>
+            <button class="exp-res-btn-fechar" onclick="fecharModalResolucao()">
+                SAIR <span class="material-symbols-outlined">close</span>
+            </button>
+        </header>
+
+        <main class="exp-res-main" id="expResListaQuestoes">
+        </main>
+
+        <footer class="exp-res-footer">
+            <p style="color: #666; font-size: 12px;">Certifique-se de conferir suas respostas antes de finalizar.</p>
+            <div style="display: flex; gap: 15px;">
+                <button class="exp-res-btn-secundario" onclick="salvarRascunho()">SALVAR RASCUNHO</button>
+                <button class="exp-res-btn-primario" onclick="finalizarAtividade()">FINALIZAR ATIVIDADE</button>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<div id="expRevModalFullscreen" class="exp-res-overlay" style="display: none;">
+    <div class="exp-res-container">
+
+        <header class="exp-res-header">
+            <div class="exp-res-info">
+                <h1 id="expRevTitulo">REVISÃO: NOME DA ATIVIDADE</h1>
+                <div class="exp-res-subinfo">
+                    <span id="expRevStatus" style="font-weight: bold;">CONCLUÍDO</span>
+                    <span class="exp-res-divisor">|</span>
+                    <span id="expRevNota" style="color: var(--cor-dourada); font-weight: bold;">SUA NOTA: --</span>
+                </div>
+            </div>
+            <button class="exp-res-btn-fechar" onclick="fecharModalRevisao()">
+                FECHAR <span class="material-symbols-outlined">close</span>
+            </button>
+        </header>
+
+        <main class="exp-res-main" id="expRevListaQuestoes">
+        </main>
+
+    </div>
+</div>
+
+</body>
+</html>

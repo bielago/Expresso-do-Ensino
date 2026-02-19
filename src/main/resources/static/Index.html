@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expresso do Ensino</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/script.js" defer></script>
+</head>
+<body>
+
+<div class="video-container">
+    <video autoplay muted loop playsinline>
+        <source src="./assets/0112.mp4" type="video/mp4">
+    </video>
+</div>
+
+<div class="ui-layer">
+    <button class="hsr-button" id="botaoIniciar" onclick="abrirLogin()">
+        <div class="btn-content">
+            <span class="main-text">LOGIN</span>
+        </div>
+    </button>
+</div>
+
+<div id="caixaLogin" class="login-card">
+    <button class="close-btn" onclick="fecharTudo()">×</button>
+
+    <h2>Acesse o Expresso</h2>
+
+    <form onsubmit="enviarLogin(event)">
+        <div class="input-group">
+            <input type="text" id="loginUsuario" placeholder="Usuário" required>
+        </div>
+        <div class="input-group password-wrapper">
+            <input type="password" id="loginSenha" placeholder="Senha" required>
+            <img src="./assets/olhofechado.png" id="btnOlhoLogin" class="toggle-icon" onclick="toggleSenha('loginSenha', 'btnOlhoLogin')">
+        </div>
+
+        <button type="submit" class="login-submit">EMBARCAR</button>
+
+        <div class="login-footer">
+            <a href="javascript:void(0)" onclick="abrirEsqueci()">Esqueci minha senha</a>
+            <span class="divider">|</span>
+            <a href="javascript:void(0)" onclick="abrirCadastro()">Cadastrar-se</a>
+        </div>
+    </form>
+</div>
+
+<div id="caixaEsqueci" class="login-card">
+    <button class="close-btn" onclick="fecharTudo()">×</button>
+
+    <h2>Recuperar Senha</h2>
+
+    <form>
+        <div class="input-group">
+            <input type="email" placeholder="E-mail cadastrado" required>
+        </div>
+
+        <div class="input-group password-wrapper">
+            <input type="password" id="novaSenha" placeholder="Nova Senha" required>
+            <img src="./assets/olhofechado.png" id="btnOlhoNova" class="toggle-icon" onclick="toggleSenha('novaSenha', 'btnOlhoNova')">
+        </div>
+
+        <div class="input-group password-wrapper">
+            <input type="password" id="confirmarSenha" placeholder="Confirmar Nova Senha" required>
+            <img src="./assets/olhofechado.png" id="btnOlhoConf" class="toggle-icon" onclick="toggleSenha('confirmarSenha', 'btnOlhoConf')">
+        </div>
+
+        <button type="submit" class="login-submit">CONFIRMAR</button>
+
+        <div class="login-footer">
+            <a href="javascript:void(0)" onclick="voltarParaLogin()">Voltar para o Login</a>
+        </div>
+    </form>
+</div>
+
+<div id="caixaCadastro" class="login-card">
+    <button class="close-btn" onclick="fecharTudo()">×</button>
+
+    <h2>Criar Conta</h2>
+
+    <div class="role-selector">
+        <button id="btnAluno" class="role-btn active" onclick="selecionarTipo('ALUNO')">ALUNO</button>
+        <button id="btnProfessor" class="role-btn" onclick="selecionarTipo('PROFESSOR')">PROFESSOR</button>
+    </div>
+
+    <form id="formCadastro" onsubmit="enviarCadastro(event)">
+        <input type="hidden" id="tipoUsuario" value="ALUNO">
+
+        <div class="input-group">
+            <input type="text" id="cadNome" placeholder="Nome do Usuário" maxlength="50" required>
+        </div>
+        <div class="input-group">
+            <input type="email" id="cadEmail" placeholder="E-mail" maxlength="30" required>
+        </div>
+        <div class="input-group-row">
+            <div class="input-group">
+                <input type="text" id="cadLogin" placeholder="Login" maxlength="20" required>
+            </div>
+            <div class="input-group">
+                <input type="text" id="cadDocumento" placeholder="CPF (Apenas números)" maxlength="11" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
+            </div>
+        </div>
+        <div class="input-group">
+            <label class="label-nascimento">Data de Nascimento:</label>
+            <input type="date" id="cadNascimento" required>
+        </div>
+        <div class="input-group password-wrapper">
+            <input type="password" id="cadSenha" placeholder="Senha (Máx. 11)" maxlength="11" required>
+            <img src="./assets/olhofechado.png" id="btnOlhoCad" class="toggle-icon" onclick="toggleSenha('cadSenha', 'btnOlhoCad')">
+        </div>
+
+        <button type="submit" class="login-submit">CADASTRAR</button>
+
+        <div class="login-footer">
+            <a href="javascript:void(0)" onclick="voltarParaLogin()">Já tenho uma conta</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Meu Desempenho</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <script src="./js/script.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+</head>
+<body style="background: url('./assets/biblioteca08.png') no-repeat center center fixed; background-size: cover;">
+
+<div class="overlay-dark"></div>
+
+<div class="container-turmas" style="position: relative; z-index: 2;">
+  <div class="header-turmas">
+    <h1>
+      <span class="material-symbols-outlined" style="font-size: 40px; color: var(--cor-dourada);">analytics</span>
+      DESEMPENHO EM ATIVIDADES
+    </h1>
+  </div>
+
+  <div class="menu-grid" id="gridDesempenhoAluno">
+  </div>
+</div>
+
+<aside class="hsr-sidebar">
+  <div class="sidebar-icons">
+    <button class="side-item btn-topo" onclick="window.location.href='aluno.html'"><span class="material-symbols-outlined">arrow_back</span></button>
+    <button class="side-item logout" onclick="logout()"><span class="material-symbols-outlined">logout</span></button>
+  </div>
+</aside>
+
+<div id="modalGraficoDesempenho" class="exp-res-overlay" style="display: none;">
+  <div class="exp-res-container" style="max-width: 500px;">
+    <header class="exp-res-header">
+      <div class="exp-res-info">
+        <h1 id="graficoTituloAtividade">Atividade</h1>
+        <div class="exp-res-subinfo">
+          <span id="graficoDisciplina" style="color: var(--cor-dourada);">Disciplina</span> |
+          <span id="graficoProfessor">Professor</span>
+        </div>
+      </div>
+      <button class="exp-res-btn-fechar" onclick="fecharModalDesempenho()">
+        FECHAR <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+    <main class="exp-res-main" style="padding: 20px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+      <canvas id="chartNotas"></canvas>
+    </main>
+  </div>
+</div>
+
+</body>
+</html>

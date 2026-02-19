@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minhas Turmas</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/script.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+</head>
+<body style="background: url('./assets/biblioteca07.png') no-repeat center center fixed; background-size: cover; overflow: hidden;">
+
+<div class="overlay-dark"></div>
+
+<div class="container-turmas" style="position: relative; z-index: 2;">
+  <div class="header-turmas">
+    <h1>
+      <span class="material-symbols-outlined" style="font-size: 40px; color: var(--cor-dourada);">groups</span>
+      SUAS TURMAS
+    </h1>
+  </div>
+
+  <div class="menu-grid" id="gridTurmasAluno">
+  </div>
+</div>
+
+<aside class="hsr-sidebar">
+  <div class="sidebar-icons">
+    <button class="side-item btn-topo" onclick="window.location.href='aluno.html'" title="Voltar ao Painel">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+    <button class="side-item logout" onclick="logout()" title="Sair do Sistema">
+      <span class="material-symbols-outlined">logout</span>
+    </button>
+  </div>
+</aside>
+
+<div id="modalDetalhesTurmaAluno" class="exp-res-overlay" style="display: none;">
+  <div class="exp-res-container" style="max-width: 600px;">
+    <header class="exp-res-header">
+      <div class="exp-res-info">
+        <h1 id="nomeProfessorResponsavel" style="font-size: 24px;">Nome do Professor</h1>
+        <div class="exp-res-subinfo">
+          <span id="nomeDaTurmaSelecionada" style="color: var(--cor-dourada); font-weight: bold;">Nome da Turma</span>
+        </div>
+      </div>
+      <button class="exp-res-btn-fechar" onclick="fecharModalTurmaAluno()">
+        SAIR <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+
+    <main class="exp-res-main">
+      <h3 style="color: #fff; margin-bottom: 15px; font-size: 16px;">COLEGAS DE CLASSE</h3>
+      <div id="listaColegasTurma" class="lista-alunos-turma">
+      </div>
+    </main>
+  </div>
+</div>
+
+</body>
+</html>

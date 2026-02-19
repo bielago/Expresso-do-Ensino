@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerenciamento de Atividades</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/script.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+
+<div class="dashboard-background">
+  <img src="./assets/biblioteca04.png" class="bg-image">
+</div>
+
+<div class="student-dashboard" style="justify-content: flex-start; padding: 40px;">
+
+  <main style="flex: 1; margin-right: 20px;">
+    <div class="header-gerenciamento" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-right: 20px;">
+      <h1 style="color: white; font-family: 'Orbitron', sans-serif; letter-spacing: 2px;">
+        <span class="material-symbols-outlined" style="vertical-align: middle; color: var(--cor-dourada);">terminal</span>
+        LOG DE ATIVIDADES
+      </h1>
+
+      <button class="hsr-button main-text" onclick="window.location.href='atividade.html'">
+        + NOVA ATIVIDADE
+      </button>
+    </div>
+
+    <div id="listaAtividadesProfessor" class="container-missoes"
+         style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+    </div>
+  </main>
+
+  <aside class="hsr-sidebar">
+    <div class="sidebar-icons">
+      <button class="side-item btn-topo" title="Voltar" onclick="window.location.href='professor.html'">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+
+      <button class="side-item logout" onclick="logout()">
+        <span class="material-symbols-outlined">logout</span>
+      </button>
+    </div>
+  </aside>
+</div>
+
+<div id="modalDetalhesAtividade" class="modal-hsr">
+  <div class="modal-content-hsr">
+    <div class="modal-header">
+      <h2 id="detalheTituloSuperior" style="color: #f3d191;">DETALHES DA ATIVIDADE</h2>
+      <span class="material-symbols-outlined close-modal" onclick="fecharModalDetalhes()" style="cursor:pointer; color:#c7a05c;">close</span>
+    </div>
+
+    <div class="modal-body">
+      <form id="formEdicaoAtividade">
+        <input type="hidden" id="editAtividadeId">
+
+        <div class="grid-detalhes">
+          <input type="text" id="editTitulo" class="input-hsr" placeholder="Título">
+          <input type="date" id="editPrazo" class="input-hsr">
+          <div class="campo-edicao-moderno" style="margin-bottom: 15px;">
+            <label style="color: #d4ad7c; font-size: 12px; font-weight: bold; display: block; margin-bottom: 5px;">
+              NOTA MÁXIMA DA ATIVIDADE
+            </label>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <input type="number" id="editNotaMax" step="0.1"
+                     style="background: rgba(255,255,255,0.05); border: 1px solid rgba(212,173,124,0.4); color: white; padding: 8px; border-radius: 4px; width: 80px; outline: none;"
+                     oninput="validarSomaEmTempoReal()">
+
+              <span id="feedbackSomaEdicao" style="font-size: 12px; color: #888;">
+            Soma das questões: 0.00
+        </span>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="color: #c7a05c; margin-top: 20px;">QUESTÕES VINCULADAS</h3>
+        <div id="containerQuestoesEdicao">
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-footer-detalhes">
+      <button class="btn-hsr-danger" onclick="confirmarExclusaoAtividade()">DELETAR ATIVIDADE</button>
+
+      <button class="btn-hsr-gold" onclick="salvarAtividadesAlteracoes()">SALVAR ALTERAÇÕES</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalEditarQuestao" class="mq-overlay" style="display: none;">
+  <div class="mq-container">
+    <div class="mq-header">
+      <h2><span class="material-symbols-outlined">edit_note</span> Editar Questão</h2>
+      <button class="mq-btn-close" onclick="fecharModalEdicaoQuestao()">×</button>
+    </div>
+
+    <div class="mq-body">
+      <input type="hidden" id="editQuestaoIndex">
+
+      <label class="mq-label">Assunto:</label>
+      <input type="text" id="modalEditAssunto" class="mq-input">
+
+      <label class="mq-label">Enunciado:</label>
+      <textarea id="modalEditEnunciado" class="mq-input mq-textarea"></textarea>
+
+      <label class="mq-label">Alternativas:</label>
+      <div id="modalEditContainerAlternativas">
+      </div>
+
+      <button type="button" class="mq-btn-add" onclick="addOpcaoModalEdicao()">
+        <span class="material-symbols-outlined">add_circle</span> Adicionar Opção
+      </button>
+    </div>
+
+    <div class="mq-footer">
+      <button class="mq-btn-cancel" onclick="fecharModalEdicaoQuestao()">CANCELAR</button>
+      <button class="mq-btn-save" onclick="confirmarEdicaoQuestaoRapida()">ATUALIZAR QUESTÃO</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

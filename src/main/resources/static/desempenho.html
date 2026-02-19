@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Desempenho das Turmas</title>
+
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/script.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+</head>
+<body style="background: url('./assets/biblioteca02.png') no-repeat center center fixed; background-size: cover; overflow-y: auto;">
+
+<div style="position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); z-index: 1;"></div>
+
+<div class="container-turmas" style="position: relative; z-index: 2;">
+  <div class="header-turmas">
+    <h1>
+      <span class="material-symbols-outlined" style="font-size: 40px; color: var(--cor-dourada);">monitoring</span>
+      DESEMPENHO DAS TURMAS
+    </h1>
+    <div style="color: #ccc; font-size: 14px;">Análise de notas</div>
+  </div>
+
+  <div class="menu-grid" id="gridDesempenho">
+  </div>
+</div>
+
+<aside class="hsr-sidebar">
+  <div class="sidebar-icons">
+    <button class="side-item btn-topo" onclick="window.location.href='professor.html'" title="Voltar ao Painel">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+
+    <button class="side-item logout" onclick="logout()" title="Sair do Expresso">
+      <span class="material-symbols-outlined">logout</span>
+    </button>
+  </div>
+</aside>
+
+<div id="modalEstatisticas" class="det-turma-overlay" style="display: none;">
+  <div class="det-turma-container" style="max-width: 800px; width: 95%;">
+    <div class="det-turma-header">
+      <div>
+        <h2 id="estatisticaNomeTurma" style="margin: 0; color: var(--cor-dourada);">NOME DA TURMA</h2>
+        <p style="color: #888; font-size: 13px; margin: 5px 0 0 0;">Análise de Desempenho</p>
+      </div>
+      <button class="det-turma-close" onclick="fecharModalEstatisticas()">×</button>
+    </div>
+
+    <div style="padding: 0 15px 15px 15px;">
+      <label style="color: #888; font-size: 12px; display: block; margin-bottom: 5px;">Selecione a Atividade:</label>
+      <select id="selectAtividadesDesempenho" onchange="carregarNotasDaAtividade()"
+              style="width: 100%; padding: 10px; background: #000; border: 1px solid #d4ad7c; color: white; border-radius: 8px; outline: none;">
+        <option value="">Escolha uma atividade...</option>
+      </select>
+    </div>
+
+    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; gap: 10px; align-items: center; border: 1px solid #333; flex-wrap: wrap;">
+      <span class="material-symbols-outlined" style="color: var(--cor-dourada);">filter_list</span>
+      <button class="btn-filtro-hsr" onclick="ordenarDesempenho('nome')">A-Z</button>
+      <button class="btn-filtro-hsr" onclick="ordenarDesempenho('notaDesc')">MAIOR NOTA</button>
+      <button class="btn-filtro-hsr" onclick="ordenarDesempenho('notaAsc')">MENOR NOTA</button>
+    </div>
+
+    <div class="det-turma-scroll" id="listaDesempenhoAlunos">
+      <p style="text-align: center; color: #666; margin-top: 20px;">Selecione uma atividade para ver as notas.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

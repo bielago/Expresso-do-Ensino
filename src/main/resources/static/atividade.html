@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Criação de Atividade</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/script.js"></script>
+</head>
+<body>
+
+<div class="dashboard-background">
+  <img src="./assets/biblioteca05.png" class="bg-image">
+
+</div>
+
+<div class="modal-container-full">
+  <div class="caixa-central">
+    <div class="header-atividade">
+      <h2><span class="material-symbols-outlined">auto_awesome</span> Criar Nova Atividade</h2>
+      <p>Identificado como: <strong id="nomeProfLogado">...</strong></p>
+      <hr>
+    </div>
+
+    <div class="config-grid">
+      <div class="campo">
+        <label><span class="material-symbols-outlined" style="font-size: 18px; vertical-align: middle;">edit_note</span> Título da Atividade</label>
+        <input type="text" id="atiTitulo" placeholder="Ex: Avaliação Semestral - História" class="input-google">
+      </div>
+
+      <div class="campo">
+        <label>Prazo de Entrega</label>
+        <input type="datetime-local" id="atiPrazo" class="input-google">
+      </div>
+
+      <div class="campo">
+        <label>Nota Máxima da Atividade:</label>
+        <input type="number" id="atiNotaMax" step="0.5" min="0" value="10.0" class="input-google">
+      </div>
+
+      <div class="campo">
+        <label>Dificuldade</label>
+        <select id="atiDificuldade" class="input-google">
+          <option value="FACIL">Fácil (Iniciante)</option>
+          <option value="MEDIA">Média (Intermediário)</option>
+          <option value="DIFICIL">Difícil (Avançado)</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label>Turma</label>
+        <select id="atiTurma" class="input-google">
+          <option>A carregar turmas...</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label>Disciplina</label>
+        <select id="atiDisciplina" class="input-google">
+          <option>A carregar disciplinas...</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+      <h3 style="color: #666; font-size: 14px; text-transform: uppercase;">Questões da Atividade</h3>
+      <button type="button" onclick="limparTodasQuestoes()"
+              style="background: none; border: 1px solid #ff4444; color: #ff4444; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; display: flex; align-items: center; gap: 5px;">
+        <span class="material-symbols-outlined" style="font-size: 16px;">delete_sweep</span>
+        LIMPAR TUDO
+      </button>
+    </div>
+
+    <div id="containerQuestoesGoogle" class="lista-questoes">
+    </div>
+
+    <div class="rodape-caixa">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <button type="button" class="btn-add-pergunta" onclick="adicionarQuestaoForms()">
+          <span class="material-symbols-outlined">add_circle</span> Criar Questão
+        </button>
+
+        <button type="button" class="btn-add-pergunta" style="border-color: #d4ad7c; color: #d4ad7c;" onclick="abrirBancoQuestoes()">
+          <span class="material-symbols-outlined">database</span> Buscar no Banco
+        </button>
+      </div>
+
+      <button type="button" class="btn-lancar-missao" onclick="lancarAtividadeCompleta()">
+        LANÇAR ATIVIDADE NO EXPRESSO
+      </button>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+<div id="modalBanco" class="login-card" style="width: 600px; max-height: 80vh; overflow: hidden; display: none; flex-direction: column;">
+  <button class="close-btn" onclick="fecharBanco()">×</button>
+
+  <h2 style="color: #d4ad7c; margin-bottom: 10px;">Banco de Questões</h2>
+  <p style="font-size: 13px; color: #666; margin-bottom: 20px;">Pesquise e importe questões da comunidade.</p>
+
+  <div class="input-group" style="margin-bottom: 15px;">
+    <input type="text" id="buscaTermo" placeholder="Digite o assunto ou disciplina..." onkeyup="filtrarBanco()" style="width: 100%;">
+  </div>
+
+  <div id="listaResultadosBanco" style="overflow-y: auto; flex-grow: 1; padding: 10px; background: #f9f9f9; border-radius: 12px; border: 1px solid #eee;">
+    <p style="color: #999; margin-top: 20px;">Comece a digitar para buscar...</p>
+  </div>
+</div>
+
+<aside class="hsr-sidebar">
+  <div class="sidebar-icons">
+    <button class="side-item btn-topo" title="Voltar" onclick="window.location.href='gerenciar-atividades.html'">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+
+    <button class="side-item logout" onclick="logout()">
+      <span class="material-symbols-outlined">logout</span>
+    </button>
+  </div>
+</aside>
+
+</body>
+</html>
